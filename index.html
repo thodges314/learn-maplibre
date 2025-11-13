@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta
+      name="viewport"
+      content="initial-scale=1,maximum-scale=1,user-scalable=no"
+    />
+    <script src="https://unpkg.com/maplibre-gl@v5.6.0/dist/maplibre-gl.js"></script>
+    <link
+      href="https://unpkg.com/maplibre-gl@v5.6.0/dist/maplibre-gl.css"
+      rel="stylesheet"
+    />
+    <style>
+      #map {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <script>
+      // You can remove the following line if you don't need support for RTL (right-to-left) labels:
+      // maplibregl.setRTLTextPlugin(
+      //   'https://cdn.maptiler.com/mapbox-gl-js/plugins/mapbox-gl-rtl-text/v0.2.3/mapbox-gl-rtl-text.js'
+      // );
+      const map = new maplibregl.Map({
+        container: 'map',
+        style:
+          'https://api.maptiler.com/maps/topo-v2/style.json?key=6seSb1D2xMV6Xb8aoW2v',
+        center: [-0.118092, 51.509865],
+        zoom: 6,
+      });
+      const london = new maplibregl.Marker()
+        .setLngLat([-0.118092, 51.509865])
+        .addTo(map);
+    </script>
+  </body>
+</html>
